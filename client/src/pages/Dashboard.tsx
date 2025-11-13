@@ -5,9 +5,12 @@ import WhiteSpaceCard from "@/components/WhiteSpaceCard";
 import CustomerSegmentCard from "@/components/CustomerSegmentCard";
 import ROICalculator from "@/components/ROICalculator";
 import ChannelComparisonCard from "@/components/ChannelComparisonCard";
+import MetricDetailModal from "@/components/MetricDetailModal";
 import { DollarSign, Users, TrendingUp, Target } from "lucide-react";
+import { useState } from "react";
 
 export default function Dashboard() {
+  const [selectedMetric, setSelectedMetric] = useState<'revenue' | 'customers' | 'conversion' | 'roi' | null>(null);
   // TODO: remove mock data - replace with real API calls
   const mockGrowthData = [
     { month: 'Jan', customers: 245 },
@@ -135,6 +138,7 @@ export default function Dashboard() {
           trend={12.5}
           insight="Revenue is up 12.5% from last month. Your Facebook ads are performing exceptionally well."
           icon={<DollarSign className="h-5 w-5" />}
+          onClick={() => setSelectedMetric('revenue')}
         />
         <MetricCard
           label="New Customers"
@@ -142,6 +146,7 @@ export default function Dashboard() {
           trend={24.3}
           insight="You acquired 523 new customers this month, a 24% increase. Instagram is your top acquisition channel."
           icon={<Users className="h-5 w-5" />}
+          onClick={() => setSelectedMetric('customers')}
         />
         <MetricCard
           label="Conversion Rate"
@@ -149,6 +154,7 @@ export default function Dashboard() {
           trend={8.2}
           insight="Your conversion rate improved by 8.2%. The new landing page changes are working well."
           icon={<Target className="h-5 w-5" />}
+          onClick={() => setSelectedMetric('conversion')}
         />
         <MetricCard
           label="ROI"
@@ -156,8 +162,15 @@ export default function Dashboard() {
           trend={-5.1}
           insight="Overall ROI decreased slightly due to increased Facebook spending. Consider reallocating budget to Instagram."
           icon={<TrendingUp className="h-5 w-5" />}
+          onClick={() => setSelectedMetric('roi')}
         />
       </div>
+
+      <MetricDetailModal
+        open={selectedMetric !== null}
+        onClose={() => setSelectedMetric(null)}
+        metricType={selectedMetric}
+      />
 
       <CustomerGrowthChart
         data={mockGrowthData}

@@ -7,9 +7,10 @@ interface MetricCardProps {
   trend?: number;
   insight: string;
   icon?: React.ReactNode;
+  onClick?: () => void;
 }
 
-export default function MetricCard({ label, value, trend, insight, icon }: MetricCardProps) {
+export default function MetricCard({ label, value, trend, insight, icon, onClick }: MetricCardProps) {
   const getTrendIcon = () => {
     if (trend === undefined) return null;
     if (trend > 0) return <TrendingUp className="h-4 w-4 text-green-600 dark:text-green-400" />;
@@ -25,7 +26,11 @@ export default function MetricCard({ label, value, trend, insight, icon }: Metri
   };
 
   return (
-    <Card data-testid={`card-metric-${label.toLowerCase().replace(/\s+/g, '-')}`}>
+    <Card 
+      data-testid={`card-metric-${label.toLowerCase().replace(/\s+/g, '-')}`}
+      className={onClick ? "cursor-pointer hover-elevate active-elevate-2" : ""}
+      onClick={onClick}
+    >
       <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
         <div className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
           {label}
